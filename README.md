@@ -10,6 +10,8 @@ AI tools for **Northfield Fresh**, a fictional UK grocery fulfilment centre with
 | M7 Barcode repair | Damaged barcode patterns recovered with a Hopfield network | Planned |
 | M12 Restocking agent | DQN agent for inventory restocking | Planned |
 
+![Hub page of the Streamlit app, listing each module and its status](docs/images/hub.png)
+
 ## M1 Picker routing
 
 **The problem.** Pickers walk with a trolley to collect online orders, and walking takes around half of their day. Today they use the S-shape rule: walk the whole length of every aisle that has an item in it. It's simple, but it wastes steps.
@@ -20,6 +22,10 @@ AI tools for **Northfield Fresh**, a fictional UK grocery fulfilment centre with
 - **S-shape baseline.** The current method, so there's a fair before/after comparison.
 - **Rush-hour mode.** At peak times the chilled aisle is crowded, and each step there costs 3. A-star then picks a different route of the same length that avoids it.
 - **Savings panel.** Turns steps saved into picker hours and pounds per year. Every assumption can be changed in the app.
+
+![M1 page: headline numbers, then the A-star route and the S-shape route for the same order](docs/images/m1_picker_routing.png)
+
+*The M1 page. For this order A-star walks 26 steps and the S-shape rule walks 32, because S-shape walks the whole far-right aisle for one item. The sidebar changes rush hour, order size and the site's labour numbers.*
 
 **Result** (200 simulated orders of 5 items, seed 42):
 
