@@ -18,6 +18,7 @@ from kit.m2_call_transcription import (  # noqa: E402
 
 CONDITION_NAMES = {"clean": "Clean recording", "phone": "Phone line", "yard": "Phone from a noisy yard"}
 BLUE = "#2a78d6"
+DEMO_CLIP = "sof_09697_00627223429"
 
 st.set_page_config(page_title="M2 Call transcription", page_icon="📞", layout="wide")
 st.title("M2 · Call transcription")
@@ -79,6 +80,17 @@ a.caption(f"Likely range {low:.1%} to {high:.1%}")
 b.metric("Transcripts good enough to use", f"{usable:.0%}")
 c.metric("Quality-team time saved per year", f"£{pounds:,.0f}")
 c.caption(f"{hours:,.0f} hours, at the sidebar's assumptions")
+
+st.subheader("Hear the difference")
+st.write("The same Southern speaker, saying “Travelcard and Oyster card fares are managed by "
+         "Transport for London.”")
+for column, name in zip(st.columns(3), CONDITION_NAMES):
+    with column:
+        st.markdown(f"**{CONDITION_NAMES[name]}**")
+        st.audio(str(ROOT / "app" / "audio" / "m2" / f"{name}.mp3"))
+        for r in rows:
+            if r["file"] == DEMO_CLIP and r["condition"] == name:
+                st.markdown(f"Whisper {r['model']}: “{r['written']}”")
 
 st.subheader("The speaker matters more than the accent")
 st.write("Each dot is one speaker. The grey line is the accent's error rate. A wide spread inside "
