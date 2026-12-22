@@ -1,5 +1,9 @@
 # Warehouse & Ops AI Kit
 
+[![Open the live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://harry3-warehouse-ops-ai-kit.streamlit.app/) [![tests](https://github.com/Harsh3720-code/warehouse-ops-ai-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Harsh3720-code/warehouse-ops-ai-kit/actions/workflows/ci.yml)
+
+**Live demo:** https://harry3-warehouse-ops-ai-kit.streamlit.app/ (M1 is in the sidebar; the app may take about 30 seconds to wake up)
+
 AI tools for **Northfield Fresh**, a fictional UK grocery fulfilment centre with 30 pickers per shift and 2 shifts a day. Each module tackles one operations problem and ends with a business number. All modules share one Streamlit hub app.
 
 | Module | Problem | Status |
@@ -40,6 +44,8 @@ Assumptions: 1 step ≈ 3 m, walking speed 1.2 m/s, 20 orders per picker per hou
 **Limits and next steps.** Nearest-first is a greedy heuristic and isn't always optimal for an order (it's a travelling-salesman problem). A 2-opt pass or an exact solver for small orders would tighten it. The warehouse is a small 5 × 9 grid, and a real layout would load from the warehouse management system.
 
 ## Run it
+
+Or try it without installing anything: [live demo](https://harry3-warehouse-ops-ai-kit.streamlit.app/).
 
 ```bash
 pip install -r requirements.txt
