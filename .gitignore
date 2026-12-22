@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 .ipynb_checkpoints/
+
+# M2 audio clips (322 MB, downloaded by the transcribe script)
+data/

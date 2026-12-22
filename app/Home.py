@@ -13,7 +13,7 @@ st.write(
 modules = [
     ("M1", "Picker routing", "A-star routes vs the S-shape rule, with rush hour and £ savings", "Ready"),
     ("M1b", "Q-learning picker", "A picker that learns its own route, compared with A-star", "Planned"),
-    ("M2", "Call transcription", "Contact-centre calls with Whisper, word error rate by accent", "Planned"),
+    ("M2", "Call transcription", "Whisper on UK accents, phone lines and yard noise, scored word by word", "Ready"),
     ("M7", "Barcode repair", "Recovering damaged barcode patterns with a Hopfield network", "Planned"),
     ("M12", "Restocking agent", "DQN agent for inventory restocking", "Planned"),
 ]
