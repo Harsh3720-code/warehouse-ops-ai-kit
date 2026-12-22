@@ -79,7 +79,7 @@ Or try it without installing anything: [live demo](https://harry3-warehouse-ops-
 ```bash
 pip install -r requirements.txt
 streamlit run app/Home.py      # hub app; modules are in the sidebar
-pytest                         # 23 tests
+pytest                         # 24 tests
 ```
 
 ## Repo layout

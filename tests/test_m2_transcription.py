@@ -1,3 +1,5 @@
+from functools import lru_cache
+
 import numpy as np
 import pytest
 
@@ -50,6 +52,27 @@ def test_matches_jiwer():
         said = " ".join(rng.choice(words, rng.integers(1, 9)))
         written = " ".join(rng.choice(words, rng.integers(1, 9)))
         assert count_slips(said, written).wer == pytest.approx(jiwer.wer(said, written))
+
+
+@lru_cache(None)
+def recursive_slips(said, wrote):
+    """The recursive version from the Colab notebook: compare last words, then the rest."""
+    if len(said) == 0:
+        return len(wrote)
+    if len(wrote) == 0:
+        return len(said)
+    if said[-1] == wrote[-1]:
+        return recursive_slips(said[:-1], wrote[:-1])
+    swap = recursive_slips(said[:-1], wrote[:-1])
+    miss = recursive_slips(said[:-1], wrote)
+    extra = recursive_slips(said, wrote[:-1])
+    return 1 + min(swap, miss, extra)
+
+
+def test_matches_the_recursive_version_on_real_transcripts():
+    for r in load_results()[::20]:
+        said, wrote = tuple(normalise(r["said"])), tuple(normalise(r["written"]))
+        assert r["slips"].total == recursive_slips(said, wrote)
 
 
 def test_group_wer_weights_by_words():
